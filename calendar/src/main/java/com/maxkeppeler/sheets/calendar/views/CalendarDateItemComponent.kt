@@ -105,7 +105,9 @@ internal fun CalendarDateItemComponent(
 
     val textStyle =
         when {
-            data.disabled -> MaterialTheme.typography.bodySmall
+            data.disabled -> MaterialTheme.typography.bodySmall.copy(
+                MaterialTheme.colorScheme.onTertiary
+            )
             data.selectedBetween || data.selected -> MaterialTheme.typography.bodySmall.copy(
                 MaterialTheme.colorScheme.onPrimary
             )
