@@ -33,6 +33,7 @@ import com.maxkeppeler.sheets.calendar.models.CalendarSelection
 import com.maxkeppeler.sheets.calendar.models.CalendarStyle
 import com.maxkeppeler.sheets.calendar.utils.endValue
 import com.maxkeppeler.sheets.calendar.utils.getDayOfWeekLabels
+import com.maxkeppeler.sheets.calendar.utils.gridFirstDayOfWeek
 import com.maxkeppeler.sheets.calendar.utils.startValue
 import com.maxkeppeler.sheets.calendar.views.*
 import java.time.LocalDate
@@ -74,7 +75,7 @@ fun CalendarView(
         }
     }
 
-    val weekdays = remember { getDayOfWeekLabels(config.locale) }
+    val weekdays = remember { getDayOfWeekLabels(config.locale, config.gridFirstDayOfWeek) }
 
     val density = LocalDensity.current
     FrameBase(

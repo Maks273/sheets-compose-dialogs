@@ -29,10 +29,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.maxkeppeler.sheets.calendar.R
 import com.maxkeppeler.sheets.calendar.models.CalendarConfig
@@ -75,6 +77,7 @@ internal fun CalendarTopComponent(
 
     val enterTransition = expandIn(expandFrom = Alignment.Center, clip = false) + fadeIn()
     val exitTransition = shrinkOut(shrinkTowards = Alignment.Center, clip = false) + fadeOut()
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val chevronAVD = AnimatedImageVector.animatedVectorResource(R.drawable.avd_chevron_down_up)
     var chevronMonthAtEnd by remember { mutableStateOf(false) }
@@ -115,7 +118,7 @@ internal fun CalendarTopComponent(
                 ) {
                     Icon(
                         modifier = Modifier.size(dimensionResource(RC.dimen.scd_size_150)),
-                        imageVector = config.icons.ChevronLeft,
+                        imageVector = if (isRtl) config.icons.ChevronRight else config.icons.ChevronLeft,
                         contentDescription = stringResource(
                             when (config.style) {
                                 CalendarStyle.MONTH -> R.string.scd_calendar_dialog_prev_month
@@ -202,7 +205,7 @@ internal fun CalendarTopComponent(
                 ) {
                     Icon(
                         modifier = Modifier.size(dimensionResource(RC.dimen.scd_size_150)),
-                        imageVector = config.icons.ChevronRight,
+                        imageVector = if (isRtl) config.icons.ChevronLeft else config.icons.ChevronRight,
                         contentDescription = stringResource(
                             when (config.style) {
                                 CalendarStyle.MONTH -> R.string.scd_calendar_dialog_next_month
@@ -247,6 +250,7 @@ internal fun CalendarTopLandscapeComponent(
 
     val enterTransition = expandIn(expandFrom = Alignment.Center, clip = false) + fadeIn()
     val exitTransition = shrinkOut(shrinkTowards = Alignment.Center, clip = false) + fadeOut()
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
     val chevronAVD = AnimatedImageVector.animatedVectorResource(R.drawable.avd_chevron_down_up)
     var chevronMonthAtEnd by remember { mutableStateOf(false) }
@@ -353,7 +357,7 @@ internal fun CalendarTopLandscapeComponent(
                     ) {
                         Icon(
                             modifier = Modifier.size(dimensionResource(RC.dimen.scd_size_150)),
-                            imageVector = config.icons.ChevronLeft,
+                            imageVector = if (isRtl) config.icons.ChevronRight else config.icons.ChevronLeft,
                             contentDescription = stringResource(
                                 when (config.style) {
                                     CalendarStyle.MONTH -> R.string.scd_calendar_dialog_prev_month
@@ -381,7 +385,7 @@ internal fun CalendarTopLandscapeComponent(
                     ) {
                         Icon(
                             modifier = Modifier.size(dimensionResource(RC.dimen.scd_size_150)),
-                            imageVector = config.icons.ChevronRight,
+                            imageVector = if (isRtl) config.icons.ChevronLeft else config.icons.ChevronRight,
                             contentDescription = stringResource(
                                 when (config.style) {
                                     CalendarStyle.MONTH -> R.string.scd_calendar_dialog_next_month

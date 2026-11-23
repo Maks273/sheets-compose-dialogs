@@ -243,11 +243,20 @@ internal fun calcMonthData(
 /**
  * Calculate the calendar data based on the camera-date.
  */
+internal val CalendarConfig.gridFirstDayOfWeek: DayOfWeek
+    @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
+    get() = when (style) {
+        CalendarStyle.MONTH -> firstDayOfWeek
+        CalendarStyle.WEEK -> DayOfWeek.MONDAY
+    }
+
 @RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 internal fun calcCalendarData(config: CalendarConfig, cameraDate: LocalDate): CalendarData {
     var weekCameraDate = cameraDate
     val offsetStart = when (config.style) {
-        CalendarStyle.MONTH -> cameraDate.withDayOfMonth(Constants.FIRST_DAY_IN_MONTH).dayOfWeek.ordinal
+        CalendarStyle.MONTH -> cameraDate.withDayOfMonth(Constants.FIRST_DAY_IN_MONTH).dayOfWeek.value
+            .minus(config.gridFirstDayOfWeek.value)
+            .mod(Constants.DAYS_IN_WEEK)
         CalendarStyle.WEEK -> {
             val dayOfWeekInMonth = cameraDate.withDayOfMonth(Constants.FIRST_DAY_IN_MONTH).dayOfWeek
             val diff = dayOfWeekInMonth.ordinal

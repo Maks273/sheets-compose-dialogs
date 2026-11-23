@@ -19,6 +19,7 @@ import com.maxkeppeker.sheets.core.icons.LibIcons
 import com.maxkeppeker.sheets.core.models.base.BaseConfigs
 import com.maxkeppeker.sheets.core.utils.BaseConstants.DEFAULT_ICON_STYLE
 import com.maxkeppeler.sheets.calendar.utils.Constants
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.util.*
 
@@ -31,6 +32,7 @@ import java.util.*
  * @param boundary The range of dates that are displayed.
  * @param disabledDates A list of dates that will be marked as disabled and can not be selected.
  * @param icons The style of icons that are used for dialog/ view-specific icons.
+ * @param firstDayOfWeek The day in the first column of the month view. The week view always starts on Monday.
  */
 class CalendarConfig(
     val locale: Locale = Locale.getDefault(),
@@ -40,4 +42,5 @@ class CalendarConfig(
     val boundary: ClosedRange<LocalDate> = Constants.DEFAULT_RANGE,
     val disabledDates: List<LocalDate>? = null,
     override val icons: LibIcons = DEFAULT_ICON_STYLE,
+    val firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
 ) : BaseConfigs()

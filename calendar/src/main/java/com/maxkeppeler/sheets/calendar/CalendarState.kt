@@ -91,7 +91,9 @@ internal class CalendarState(
             }
         }
         val overlapDate = selection.firstOrNull { config.disabledDates?.contains(it) == true }
-        overlapDate?.let { throw IllegalStateException("Please correct your setup. Your selection overlaps with a provided disabled date. $it") }
+        if (this.selection !is CalendarSelection.Date) {
+            overlapDate?.let { throw IllegalStateException("Please correct your setup. Your selection overlaps with a provided disabled date. $it") }
+        }
 
         if (selection.any { it !in config.boundary }) {
             throw IllegalStateException("Please correct your setup. Your selection is out of the provided boundary. Selection: $selection, Boundary: ${config.boundary}")

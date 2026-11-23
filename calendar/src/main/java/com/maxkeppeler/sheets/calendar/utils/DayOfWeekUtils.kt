@@ -23,12 +23,18 @@ import java.util.*
  * Returns a map of day of week labels in the specified locale.
  *
  * @param locale the locale to get the labels for
+ * @param firstDayOfWeek the day the returned map starts with
  * @return a map of day of week labels
  */
-internal fun getDayOfWeekLabels(locale: Locale): Map<DayOfWeek, String> = when {
-    Locale.SIMPLIFIED_CHINESE.let { locale.language == it.language && locale.country == it.country } -> getSimplifiedChineseDayOfWeekLabels()
-    Locale.JAPANESE.let { locale.language == it.language } -> getJapaneseDayOfWeekLabels()
-    else -> getDefaultDayOfWeekLabels(locale)
+internal fun getDayOfWeekLabels(locale: Locale, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY): Map<DayOfWeek, String> {
+    val labels = when {
+        Locale.SIMPLIFIED_CHINESE.let { locale.language == it.language && locale.country == it.country } -> getSimplifiedChineseDayOfWeekLabels()
+        Locale.JAPANESE.let { locale.language == it.language } -> getJapaneseDayOfWeekLabels()
+        else -> getDefaultDayOfWeekLabels(locale)
+    }
+    return (0L until DayOfWeek.values().size)
+        .map { firstDayOfWeek.plus(it) }
+        .associateWith { labels.getValue(it) }
 }
 
 /**
